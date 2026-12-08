@@ -3,4 +3,5 @@ providerConfig:
   services:
     - ec2
     - s3
+    - rds
     - sts

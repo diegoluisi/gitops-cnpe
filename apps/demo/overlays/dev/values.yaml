@@ -1,1 +1,3 @@
-{}
+s3:
+  enabled: true
+  managementPolicies: [Observe]

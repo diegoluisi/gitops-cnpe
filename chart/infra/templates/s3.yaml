@@ -5,6 +5,10 @@ kind: Bucket
 metadata:
   name: {{ $name | quote }}
 spec:
+  {{- with .Values.s3.managementPolicies }}
+  managementPolicies:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   forProvider:
     region: {{ .Values.region | quote }}
   providerConfigRef:

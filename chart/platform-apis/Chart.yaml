@@ -1,0 +1,5 @@
+apiVersion: v2
+name: platform-apis
+description: Crossplane bucket and RDS APIs for the LocalStack lab
+type: application
+version: 0.1.0

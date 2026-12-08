@@ -23,3 +23,9 @@ spec:
       kind: ClusterRoleBinding
     - group: pkg.crossplane.io
       kind: Provider
+    - group: pkg.crossplane.io
+      kind: Function
+    - group: apiextensions.crossplane.io
+      kind: CompositeResourceDefinition
+    - group: apiextensions.crossplane.io
+      kind: Composition

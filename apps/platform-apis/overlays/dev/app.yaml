@@ -1,0 +1,5 @@
+destination:
+  server: https://kubernetes.default.svc
+  namespace: crossplane-system
+helm:
+  chartPath: chart/platform-apis
