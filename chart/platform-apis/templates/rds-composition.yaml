@@ -24,7 +24,6 @@ spec:
                   allocatedStorage: 20
                   autoGeneratePassword: true
                   engine: postgres
-                  instanceClass: db.t3.micro
                   passwordSecretRef:
                     key: password
                   publiclyAccessible: false
@@ -55,3 +54,13 @@ spec:
                 toFieldPath: spec.forProvider.region
                 policy:
                   fromFieldPath: Required
+              - fromFieldPath: spec.parameters.size
+                toFieldPath: spec.forProvider.instanceClass
+                policy:
+                  fromFieldPath: Required
+                transforms:
+                  - type: map
+                    map:
+                      small: db.t3.micro
+                      medium: db.t3.small
+                      large: db.t3.medium

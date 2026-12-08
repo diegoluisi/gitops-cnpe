@@ -10,4 +10,7 @@ spec:
   parameters:
     instanceName: {{ $name | quote }}
     region: {{ .Values.region | quote }}
+    {{- with .Values.rds.size }}
+    size: {{ . | quote }}
+    {{- end }}
 {{- end }}

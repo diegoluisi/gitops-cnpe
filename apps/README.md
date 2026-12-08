@@ -32,6 +32,11 @@ LocalStack Community image supports the bucket but rejects RDS API calls.
 An RDS-capable LocalStack setup is required for the PostgreSQL instance
 to become ready.
 
+Set `rds.size` in the dev overlay to choose a compute tier. The Database API
+defaults to `small`. The Composition maps `small` to `db.t3.micro`,
+`medium` to `db.t3.small`, and `large` to `db.t3.medium`.
+All three tiers use 20 GiB of allocated storage.
+
 To render the demo requests locally, use:
 
 ```bash

@@ -34,3 +34,7 @@ spec:
                     region:
                       type: string
                       minLength: 1
+                    size:
+                      type: string
+                      enum: [small, medium, large]
+                      default: small

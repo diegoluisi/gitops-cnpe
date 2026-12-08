@@ -2,3 +2,4 @@ bucket:
   enabled: true
 rds:
   enabled: true
+  size: small
