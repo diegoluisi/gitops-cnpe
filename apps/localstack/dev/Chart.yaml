@@ -1,9 +1,0 @@
-apiVersion: v2
-name: localstack
-description: LocalStack AWS emulator for the dev environment
-type: application
-version: 0.1.0
-dependencies:
-  - name: localstack
-    version: 0.6.27
-    repository: https://localstack.github.io/helm-charts

@@ -1,0 +1,9 @@
+fullnameOverride: localstack
+image:
+  repository: docker.io/localstack/localstack
+  # Keep the standalone Community image for this lab.
+  tag: "4.14.0"
+service:
+  type: ClusterIP
+role:
+  create: false

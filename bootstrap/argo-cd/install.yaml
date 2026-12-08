@@ -34656,6 +34656,7 @@ data:
       - BackgroundScanReport
       - ClusterBackgroundScanReport
       - UpdateRequest
+  kustomize.buildOptions: --enable-helm
   timeout.reconciliation: 15s
 kind: ConfigMap
 metadata:
@@ -34666,6 +34667,8 @@ metadata:
   namespace: argocd
 ---
 apiVersion: v1
+data:
+  applicationsetcontroller.enable.new.git.file.globbing: "true"
 kind: ConfigMap
 metadata:
   labels:

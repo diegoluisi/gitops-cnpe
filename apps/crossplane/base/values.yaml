@@ -1,0 +1,5 @@
+image:
+  repository: docker.io/crossplane/crossplane
+replicas: 1
+rbacManager:
+  replicas: 1

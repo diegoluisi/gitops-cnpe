@@ -1,6 +1,0 @@
-dependencies:
-- name: localstack
-  repository: https://localstack.github.io/helm-charts
-  version: 0.6.27
-digest: sha256:913c35c23a854c5cc91f91d8f34be490b52a1c1fe069c6a32e7f3c548eaea3fa
-generated: "2026-12-08T05:49:48.429919Z"

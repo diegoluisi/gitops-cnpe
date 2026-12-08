@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
-  description: Applications deployed from apps/<namespace>/<environment>
+  description: Applications deployed from apps/<namespace>/overlays/<environment>
   sourceRepos:
     - https://github.com/diegoluisi/gitops-cnpe.git
     - https://charts.crossplane.io/stable
@@ -36,10 +36,10 @@ spec:
     - git:
         repoURL: https://github.com/diegoluisi/gitops-cnpe.git
         revision: main
-        directories:
-          - path: apps/**/dev
+        files:
+          - path: apps/*/overlays/dev/app.yaml
   templatePatch: |
-    {{- if eq .path.path "apps/crossplane/dev" }}
+    {{- if eq .path.path "apps/crossplane/overlays/dev" }}
     metadata:
       annotations:
         argocd.argoproj.io/hook: Sync
@@ -50,16 +50,14 @@ spec:
     {{- end }}
   template:
     metadata:
-      name: '{{ index .path.segments 1 }}-{{ index .path.segments 2 }}'
+      name: '{{ index .path.segments 1 }}-{{ .path.basename }}'
     spec:
       project: lab
       source:
         repoURL: https://github.com/diegoluisi/gitops-cnpe.git
         targetRevision: main
         path: '{{ .path.path }}'
-        helm:
-          valueFiles:
-            - values.yaml
+        kustomize: {}
       destination:
         server: https://kubernetes.default.svc
         namespace: '{{ index .path.segments 1 }}'
