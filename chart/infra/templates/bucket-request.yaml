@@ -1,5 +1,6 @@
 {{- if .Values.bucket.enabled }}
-{{- $name := printf "%s-%s-%s-artifacts" (required "org is required for bucket naming" .Values.org) (required "app is required for bucket naming" .Values.app) (required "env is required for bucket naming" .Values.env) }}
+{{- $suffix := required "bucket.suffix is required for bucket naming" .Values.bucket.suffix }}
+{{- $name := printf "%s-%s-%s-%s" (required "org is required for bucket naming" .Values.org) (required "app is required for bucket naming" .Values.app) (required "env is required for bucket naming" .Values.env) $suffix }}
 apiVersion: diegoluisi.eti.br/v1alpha1
 kind: Bucket
 metadata:

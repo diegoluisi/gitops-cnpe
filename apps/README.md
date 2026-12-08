@@ -21,8 +21,8 @@ Set `helm.chartPath` in each overlay's `app.yaml` to a chart under
 
 Later files override earlier files. The ApplicationSet also passes the
 folder name as the Helm `app` parameter. The demo bucket name combines
-`org` from the global file, the `demo` folder name, and `env` from
-`values/envs/dev.yaml`.
+`org` from the global file, the `demo` folder name, `env` from
+`values/envs/dev.yaml`, and `bucket.suffix` from the demo values.
 
 The demo Helm chart renders a `Bucket` and a `Database` in the `diegoluisi.eti.br` API group. The
 `platform-apis-dev` Application installs their namespaced XRDs and
