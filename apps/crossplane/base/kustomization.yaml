@@ -5,7 +5,7 @@ helmCharts:
     repo: https://charts.crossplane.io/stable
     version: 2.5.0
     releaseName: crossplane-dev
-    namespace: crossplane
+    namespace: crossplane-system
     valuesFile: values.yaml
     includeCRDs: true
     skipTests: true

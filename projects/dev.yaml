@@ -60,7 +60,7 @@ spec:
         kustomize: {}
       destination:
         server: '{{ .destination.server }}'
-        namespace: '{{ index .path.segments 1 }}'
+        namespace: '{{ .destination.namespace }}'
       syncPolicy:
         automated:
           prune: true
