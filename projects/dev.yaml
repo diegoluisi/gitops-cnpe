@@ -38,6 +38,16 @@ spec:
         revision: main
         directories:
           - path: apps/**/dev
+  templatePatch: |
+    {{- if eq .path.path "apps/crossplane/dev" }}
+    metadata:
+      annotations:
+        argocd.argoproj.io/hook: Sync
+        argocd.argoproj.io/sync-wave: "1"
+        argocd.argoproj.io/hook-delete-policy: HookFailed
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+    {{- end }}
   template:
     metadata:
       name: '{{ index .path.segments 1 }}-{{ index .path.segments 2 }}'
