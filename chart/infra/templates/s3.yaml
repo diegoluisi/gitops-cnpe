@@ -1,8 +1,5 @@
 {{- if .Values.s3.enabled }}
-{{- $name := .Values.s3.name }}
-{{- if not $name }}
-{{- $name = printf "%s-%s-%s-artifacts" (required "org is required for bucket naming" .Values.org) (required "app is required for bucket naming" .Values.app) (required "environment is required for bucket naming" .Values.environment) }}
-{{- end }}
+{{- $name := printf "%s-%s-%s-artifacts" (required "org is required for bucket naming" .Values.org) (required "app is required for bucket naming" .Values.app) (required "environment is required for bucket naming" .Values.environment) }}
 apiVersion: s3.aws.m.upbound.io/v1beta1
 kind: Bucket
 metadata:
