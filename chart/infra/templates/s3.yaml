@@ -1,0 +1,11 @@
+{{- if .Values.s3.enabled }}
+apiVersion: s3.aws.m.upbound.io/v1beta1
+kind: Bucket
+metadata:
+  name: {{ required "s3.name is required when the bucket is enabled" .Values.s3.name | quote }}
+spec:
+  forProvider:
+    region: {{ .Values.region | quote }}
+  providerConfigRef:
+    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+{{- end }}

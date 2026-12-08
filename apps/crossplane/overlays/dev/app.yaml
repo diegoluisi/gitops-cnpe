@@ -7,3 +7,5 @@ annotations:
   argocd.argoproj.io/hook-delete-policy: HookFailed
 finalizers:
   - resources-finalizer.argocd.argoproj.io
+helm:
+  chartPath: chart/crossplane

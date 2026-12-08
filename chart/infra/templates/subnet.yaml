@@ -1,0 +1,14 @@
+{{- if .Values.subnet.enabled }}
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: Subnet
+metadata:
+  name: {{ required "subnet.name is required when the subnet is enabled" .Values.subnet.name | quote }}
+spec:
+  forProvider:
+    region: {{ .Values.region | quote }}
+    cidrBlock: {{ required "subnet.cidrBlock is required when the subnet is enabled" .Values.subnet.cidrBlock | quote }}
+    vpcIdRef:
+      name: {{ required "subnet.vpcName or vpc.name is required when the subnet is enabled" (default .Values.vpc.name .Values.subnet.vpcName) | quote }}
+  providerConfigRef:
+    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+{{- end }}

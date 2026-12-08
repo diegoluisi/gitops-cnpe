@@ -1,0 +1,5 @@
+apiVersion: v2
+name: infra
+description: Crossplane VPC, subnet, and S3 resources for the lab
+type: application
+version: 0.1.0

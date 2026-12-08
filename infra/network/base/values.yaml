@@ -1,0 +1,4 @@
+vpc:
+  enabled: true
+subnet:
+  enabled: true

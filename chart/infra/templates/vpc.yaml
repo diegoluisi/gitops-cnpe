@@ -1,0 +1,12 @@
+{{- if .Values.vpc.enabled }}
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: VPC
+metadata:
+  name: {{ required "vpc.name is required when the VPC is enabled" .Values.vpc.name | quote }}
+spec:
+  forProvider:
+    region: {{ .Values.region | quote }}
+    cidrBlock: {{ required "vpc.cidrBlock is required when the VPC is enabled" .Values.vpc.cidrBlock | quote }}
+  providerConfigRef:
+    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+{{- end }}

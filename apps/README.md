@@ -11,13 +11,19 @@ local cluster. The optional `annotations` map and `finalizers` list are applied
 to the generated Application. Quote annotation values that look like numbers
 or booleans so they stay strings.
 
-Put shared chart definitions and values in `apps/<app>/base/`.
-Reference the base and add environment-specific patches in
-`apps/<app>/overlays/dev/kustomization.yaml`. Keep `app.yaml` out of
-the Kustomize resources list because the ApplicationSet reads it separately.
+For Helm-backed applications, set `helm.chartPath` in the overlay's
+`app.yaml` to a chart under `chart/`. Argo CD loads `base/values.yaml`
+first and `overlays/dev/values.yaml` second. Helm applies environment
+overrides last. The network and storage apps under `infra/` use the shared
+`chart/infra` chart to enable their respective resources.
 
-To render an overlay locally, use:
+To render the network stack locally:
 
 ```bash
-kubectl kustomize apps/crossplane/overlays/dev --enable-helm
+helm template infra-network-dev chart/infra --namespace infra-dev \
+  -f infra/network/base/values.yaml \
+  -f infra/network/overlays/dev/values.yaml
 ```
+
+Apps without `helm.chartPath` deploy the Kustomize overlay in the same directory
+as their `app.yaml`. The ApplicationSet reads `app.yaml` separately.

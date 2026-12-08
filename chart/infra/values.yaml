@@ -1,0 +1,10 @@
+region: us-east-1
+providerConfigRef:
+  name: localstack
+  kind: ProviderConfig
+vpc:
+  enabled: false
+subnet:
+  enabled: false
+s3:
+  enabled: false

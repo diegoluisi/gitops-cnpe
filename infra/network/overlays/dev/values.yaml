@@ -1,0 +1,6 @@
+vpc:
+  name: lab-vpc
+  cidrBlock: 10.42.0.0/16
+subnet:
+  name: lab-subnet
+  cidrBlock: 10.42.1.0/24

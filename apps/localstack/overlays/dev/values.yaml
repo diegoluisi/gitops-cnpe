@@ -1,0 +1,4 @@
+localstack:
+  image:
+    # Keep the standalone Community image for this lab.
+    tag: "4.14.0"

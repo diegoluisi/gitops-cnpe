@@ -1,3 +1,5 @@
 destination:
   server: https://kubernetes.default.svc
   namespace: localstack
+helm:
+  chartPath: chart/localstack
