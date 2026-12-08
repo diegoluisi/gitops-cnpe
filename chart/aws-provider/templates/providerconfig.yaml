@@ -1,25 +1,29 @@
+{{- if .Values.providerConfig.enabled }}
 apiVersion: aws.m.upbound.io/v1beta1
 kind: ProviderConfig
 metadata:
   name: localstack
+  {{- with .Values.providerConfig.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   credentials:
     source: Secret
     secretRef:
       name: localstack-aws-credentials
-      namespace: infra-dev
+      namespace: {{ .Release.Namespace | quote }}
       key: creds
   endpoint:
     hostnameImmutable: true
     source: Custom
     services:
-      - ec2
-      - s3
-      - sts
+      {{- toYaml .Values.providerConfig.services | nindent 6 }}
     url:
       type: Static
-      static: http://localstack.localstack.svc.cluster.local:4566
+      static: {{ required "providerConfig.endpoint is required" .Values.providerConfig.endpoint | quote }}
   s3_use_path_style: true
   skip_credentials_validation: true
   skip_metadata_api_check: true
   skip_requesting_account_id: true
+{{- end }}

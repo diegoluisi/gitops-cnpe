@@ -1,0 +1,5 @@
+providerConfig:
+  endpoint: http://localstack.localstack.svc.cluster.local:4566
+credentials:
+  accessKeyId: test
+  secretAccessKey: test

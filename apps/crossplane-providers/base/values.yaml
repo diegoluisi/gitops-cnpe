@@ -1,0 +1,14 @@
+providers:
+  - name: crossplane-contrib-provider-aws-ec2
+    package: xpkg.crossplane.io/crossplane-contrib/provider-aws-ec2:v2.0.0
+  - name: crossplane-contrib-provider-aws-s3
+    package: xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.0.0
+providerConfig:
+  enabled: true
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "3"
+    argocd.argoproj.io/hook-delete-policy: HookFailed
+  services:
+    - s3
+    - sts

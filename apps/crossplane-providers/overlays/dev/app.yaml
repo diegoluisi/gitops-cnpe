@@ -5,3 +5,5 @@ annotations:
   argocd.argoproj.io/hook: Sync
   argocd.argoproj.io/sync-wave: "2"
   argocd.argoproj.io/hook-delete-policy: HookFailed
+helm:
+  chartPath: chart/aws-provider

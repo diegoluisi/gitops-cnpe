@@ -1,0 +1,9 @@
+{{- range .Values.providers }}
+---
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: {{ .name | quote }}
+spec:
+  package: {{ .package | quote }}
+{{- end }}

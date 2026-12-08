@@ -1,0 +1,5 @@
+apiVersion: v2
+name: aws-provider
+description: AWS provider packages and LocalStack configuration for Crossplane
+type: application
+version: 0.1.0

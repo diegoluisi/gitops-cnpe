@@ -23,17 +23,6 @@ spec:
       finalizers: {{ . | toJson }}
     {{- end }}
     {{- end }}
-    {{- with index . "helm" }}
-    spec:
-      source:
-        path: {{ .chartPath | toJson }}
-        kustomize: null
-        helm:
-          skipTests: true
-          valueFiles:
-            - {{ printf "../../%s/base/values.yaml" (dir (dir $.path.path)) | toJson }}
-            - {{ printf "../../%s/values.yaml" $.path.path | toJson }}
-    {{- end }}
   template:
     metadata:
       name: '{{ index .path.segments 1 }}-{{ .path.basename }}'
@@ -42,8 +31,13 @@ spec:
       source:
         repoURL: https://github.com/diegoluisi/gitops-cnpe.git
         targetRevision: main
-        path: '{{ .path.path }}'
-        kustomize: {}
+        path: '{{ .helm.chartPath }}'
+        helm:
+          skipTests: true
+          valueFiles:
+            - ../../values/global.yaml
+            - '{{ printf "../../%s/base/values.yaml" (dir (dir .path.path)) }}'
+            - '{{ printf "../../%s/values.yaml" .path.path }}'
       destination:
         server: '{{ .destination.server }}'
         namespace: '{{ .destination.namespace }}'
@@ -82,17 +76,6 @@ spec:
       finalizers: {{ . | toJson }}
     {{- end }}
     {{- end }}
-    {{- with index . "helm" }}
-    spec:
-      source:
-        path: {{ .chartPath | toJson }}
-        kustomize: null
-        helm:
-          skipTests: true
-          valueFiles:
-            - {{ printf "../../%s/base/values.yaml" (dir (dir $.path.path)) | toJson }}
-            - {{ printf "../../%s/values.yaml" $.path.path | toJson }}
-    {{- end }}
   template:
     metadata:
       name: 'infra-{{ index .path.segments 1 }}-{{ .path.basename }}'
@@ -101,8 +84,13 @@ spec:
       source:
         repoURL: https://github.com/diegoluisi/gitops-cnpe.git
         targetRevision: main
-        path: '{{ .path.path }}'
-        kustomize: {}
+        path: '{{ .helm.chartPath }}'
+        helm:
+          skipTests: true
+          valueFiles:
+            - ../../values/global.yaml
+            - '{{ printf "../../%s/base/values.yaml" (dir (dir .path.path)) }}'
+            - '{{ printf "../../%s/values.yaml" .path.path }}'
       destination:
         server: '{{ .destination.server }}'
         namespace: '{{ .destination.namespace }}'
