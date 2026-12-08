@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: lab
+  name: app
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
@@ -28,7 +28,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: lab
+  name: app
   namespace: argocd
 spec:
   goTemplate: true
@@ -70,3 +70,4 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
+      revisionHistoryLimit: 3
