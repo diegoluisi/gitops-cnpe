@@ -24,7 +24,15 @@ folder name as the Helm `app` parameter. The demo bucket name combines
 `org` from the global file, the `demo` folder name, and `env` from
 `values/envs/dev.yaml`.
 
-To render the demo locally, use:
+The demo Helm chart renders an `XBucket` and an `XRDSInstance`. The
+`platform-apis-dev` Application installs their namespaced XRDs and
+Compositions. Crossplane creates the S3 bucket and RDS managed resource
+using the `localstack` ProviderConfig in `infra-dev`. The installed
+LocalStack Community image supports the bucket but rejects RDS API calls.
+An RDS-capable LocalStack setup is required for the PostgreSQL instance
+to become ready.
+
+To render the demo requests locally, use:
 
 ```bash
 helm template demo-dev chart/infra --namespace infra-dev \

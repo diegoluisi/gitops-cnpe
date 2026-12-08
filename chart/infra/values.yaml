@@ -6,8 +6,6 @@ vpc:
   enabled: false
 subnet:
   enabled: false
-s3:
-  enabled: false
 bucket:
   enabled: false
 rds:
