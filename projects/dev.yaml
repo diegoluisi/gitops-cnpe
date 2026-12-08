@@ -39,12 +39,14 @@ spec:
         files:
           - path: apps/*/overlays/dev/app.yaml
   templatePatch: |
+    {{- if or (index . "annotations") (index . "finalizers") }}
     metadata:
     {{- with index . "annotations" }}
       annotations: {{ . | toJson }}
     {{- end }}
     {{- with index . "finalizers" }}
       finalizers: {{ . | toJson }}
+    {{- end }}
     {{- end }}
   template:
     metadata:
