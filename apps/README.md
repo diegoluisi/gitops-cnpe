@@ -26,8 +26,10 @@ folder name as the Helm `app` parameter. The demo bucket name combines
 
 The demo Helm chart renders a `Bucket` and a `Database` in the `diegoluisi.eti.br` API group. The
 `platform-apis-dev` Application installs their namespaced XRDs and
-Compositions. Crossplane creates the S3 bucket and RDS managed resource
-using the `localstack` ProviderConfig in `infra-dev`. The installed
+Compositions. Crossplane creates the demo's bucket and database resources
+in `demo-dev`. The `demo-config-dev` Application installs their namespaced
+`localstack` ProviderConfig. The database references the shared subnet group
+and security group in `infra-dev`. The installed
 LocalStack Community image supports the bucket but rejects RDS API calls.
 An RDS-capable LocalStack setup is required for the PostgreSQL instance
 to become ready.
@@ -40,7 +42,7 @@ All three tiers use 20 GiB of allocated storage.
 To render the demo requests locally, use:
 
 ```bash
-helm template demo-dev chart/infra --namespace infra-dev \
+helm template demo-dev chart/infra --namespace demo-dev \
   -f values/global.yaml \
   -f apps/demo/base/values.yaml \
   -f values/envs/dev.yaml \

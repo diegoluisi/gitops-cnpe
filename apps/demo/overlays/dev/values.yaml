@@ -4,5 +4,6 @@ rds:
   enabled: true
   size: small
   network:
+    namespace: infra-dev
     subnetGroup: lab-db-subnets
     securityGroup: lab-db

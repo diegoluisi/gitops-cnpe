@@ -1,5 +1,5 @@
 destination:
   server: https://kubernetes.default.svc
-  namespace: infra-dev
+  namespace: demo-dev
 helm:
   chartPath: chart/infra
