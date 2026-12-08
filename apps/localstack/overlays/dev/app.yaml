@@ -1,2 +1,2 @@
-# ApplicationSet discovery marker.
-{}
+destination:
+  server: https://kubernetes.default.svc

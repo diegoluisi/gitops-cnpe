@@ -39,14 +39,12 @@ spec:
         files:
           - path: apps/*/overlays/dev/app.yaml
   templatePatch: |
-    {{- if eq .path.path "apps/crossplane/overlays/dev" }}
     metadata:
-      annotations:
-        argocd.argoproj.io/hook: Sync
-        argocd.argoproj.io/sync-wave: "1"
-        argocd.argoproj.io/hook-delete-policy: HookFailed
-      finalizers:
-        - resources-finalizer.argocd.argoproj.io
+    {{- with index . "annotations" }}
+      annotations: {{ . | toJson }}
+    {{- end }}
+    {{- with index . "finalizers" }}
+      finalizers: {{ . | toJson }}
     {{- end }}
   template:
     metadata:
@@ -59,7 +57,7 @@ spec:
         path: '{{ .path.path }}'
         kustomize: {}
       destination:
-        server: https://kubernetes.default.svc
+        server: '{{ .destination.server }}'
         namespace: '{{ index .path.segments 1 }}'
       syncPolicy:
         automated:
