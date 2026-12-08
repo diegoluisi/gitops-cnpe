@@ -37,6 +37,7 @@ spec:
           valueFiles:
             - ../../values/global.yaml
             - '{{ printf "../../%s/base/values.yaml" (dir (dir .path.path)) }}'
+            - '{{ printf "../../values/envs/%s.yaml" .path.basename }}'
             - '{{ printf "../../%s/values.yaml" .path.path }}'
       destination:
         server: '{{ .destination.server }}'
@@ -90,6 +91,7 @@ spec:
           valueFiles:
             - ../../values/global.yaml
             - '{{ printf "../../%s/base/values.yaml" (dir (dir .path.path)) }}'
+            - '{{ printf "../../values/envs/%s.yaml" .path.basename }}'
             - '{{ printf "../../%s/values.yaml" .path.path }}'
       destination:
         server: '{{ .destination.server }}'
