@@ -1,15 +1,15 @@
 apiVersion: apiextensions.crossplane.io/v2
 kind: CompositeResourceDefinition
 metadata:
-  name: xrdsinstances.platform.cnpe.io
+  name: databases.diegoluisi.eti.br
 spec:
-  group: platform.cnpe.io
+  group: diegoluisi.eti.br
   names:
-    kind: XRDSInstance
-    plural: xrdsinstances
+    kind: Database
+    plural: databases
   scope: Namespaced
   defaultCompositionRef:
-    name: rds-postgres-localstack
+    name: database-diegoluisi-localstack
   versions:
     - name: v1alpha1
       served: true

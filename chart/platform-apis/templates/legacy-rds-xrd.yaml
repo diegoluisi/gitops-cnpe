@@ -1,0 +1,36 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: xrdsinstances.platform.cnpe.io
+spec:
+  group: platform.cnpe.io
+  names:
+    kind: XRDSInstance
+    plural: xrdsinstances
+  scope: Namespaced
+  defaultCompositionRef:
+    name: rds-postgres-localstack
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [parameters]
+              properties:
+                parameters:
+                  type: object
+                  required: [instanceName, region]
+                  properties:
+                    instanceName:
+                      type: string
+                      minLength: 1
+                      maxLength: 63
+                      pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+                    region:
+                      type: string
+                      minLength: 1

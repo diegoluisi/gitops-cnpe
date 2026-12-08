@@ -1,11 +1,11 @@
 apiVersion: apiextensions.crossplane.io/v1
 kind: Composition
 metadata:
-  name: rds-postgres-localstack
+  name: database-diegoluisi-localstack
 spec:
   compositeTypeRef:
-    apiVersion: platform.cnpe.io/v1alpha1
-    kind: XRDSInstance
+    apiVersion: diegoluisi.eti.br/v1alpha1
+    kind: Database
   mode: Pipeline
   pipeline:
     - step: render-instance

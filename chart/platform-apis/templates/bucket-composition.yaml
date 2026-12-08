@@ -1,11 +1,11 @@
 apiVersion: apiextensions.crossplane.io/v1
 kind: Composition
 metadata:
-  name: bucket-localstack
+  name: bucket-diegoluisi-localstack
 spec:
   compositeTypeRef:
-    apiVersion: platform.cnpe.io/v1alpha1
-    kind: XBucket
+    apiVersion: diegoluisi.eti.br/v1alpha1
+    kind: Bucket
   mode: Pipeline
   pipeline:
     - step: render-bucket

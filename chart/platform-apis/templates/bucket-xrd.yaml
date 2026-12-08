@@ -1,15 +1,15 @@
 apiVersion: apiextensions.crossplane.io/v2
 kind: CompositeResourceDefinition
 metadata:
-  name: xbuckets.platform.cnpe.io
+  name: buckets.diegoluisi.eti.br
 spec:
-  group: platform.cnpe.io
+  group: diegoluisi.eti.br
   names:
-    kind: XBucket
-    plural: xbuckets
+    kind: Bucket
+    plural: buckets
   scope: Namespaced
   defaultCompositionRef:
-    name: bucket-localstack
+    name: bucket-diegoluisi-localstack
   versions:
     - name: v1alpha1
       served: true
