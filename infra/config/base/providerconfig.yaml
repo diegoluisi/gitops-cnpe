@@ -1,0 +1,25 @@
+apiVersion: aws.m.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: localstack
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: localstack-aws-credentials
+      namespace: infra-dev
+      key: creds
+  endpoint:
+    hostnameImmutable: true
+    source: Custom
+    services:
+      - ec2
+      - s3
+      - sts
+    url:
+      type: Static
+      static: http://localstack.localstack.svc.cluster.local:4566
+  s3_use_path_style: true
+  skip_credentials_validation: true
+  skip_metadata_api_check: true
+  skip_requesting_account_id: true

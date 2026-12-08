@@ -1,0 +1,11 @@
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: VPC
+metadata:
+  name: lab-vpc
+spec:
+  forProvider:
+    region: us-east-1
+    cidrBlock: 10.42.0.0/16
+  providerConfigRef:
+    name: localstack
+    kind: ProviderConfig

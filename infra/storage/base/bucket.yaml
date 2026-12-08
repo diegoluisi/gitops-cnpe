@@ -1,0 +1,10 @@
+apiVersion: s3.aws.m.upbound.io/v1beta1
+kind: Bucket
+metadata:
+  name: cnpe-infra-dev-artifacts
+spec:
+  forProvider:
+    region: us-east-1
+  providerConfigRef:
+    name: localstack
+    kind: ProviderConfig

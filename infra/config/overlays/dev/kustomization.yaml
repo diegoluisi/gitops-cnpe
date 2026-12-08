@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+secretGenerator:
+  - name: localstack-aws-credentials
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - |-
+        creds=[default]
+        aws_access_key_id = test
+        aws_secret_access_key = test
