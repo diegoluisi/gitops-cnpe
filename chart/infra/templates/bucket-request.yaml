@@ -1,0 +1,13 @@
+{{- if .Values.bucket.enabled }}
+{{- $name := printf "%s-%s-%s-artifacts" (required "org is required for bucket naming" .Values.org) (required "app is required for bucket naming" .Values.app) (required "env is required for bucket naming" .Values.env) }}
+apiVersion: platform.cnpe.io/v1alpha1
+kind: XBucket
+metadata:
+  name: {{ $name | quote }}
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  parameters:
+    bucketName: {{ $name | quote }}
+    region: {{ .Values.region | quote }}
+{{- end }}

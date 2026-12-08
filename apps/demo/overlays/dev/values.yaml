@@ -1,3 +1,7 @@
 s3:
   enabled: true
   managementPolicies: [Observe]
+bucket:
+  enabled: true
+rds:
+  enabled: true

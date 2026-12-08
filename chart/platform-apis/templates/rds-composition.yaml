@@ -39,6 +39,10 @@ spec:
                 policy:
                   fromFieldPath: Required
               - fromFieldPath: spec.parameters.instanceName
+                toFieldPath: spec.forProvider.identifier
+                policy:
+                  fromFieldPath: Required
+              - fromFieldPath: spec.parameters.instanceName
                 toFieldPath: spec.forProvider.passwordSecretRef.name
                 transforms:
                   - type: string
