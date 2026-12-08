@@ -19,8 +19,9 @@ Set `helm.chartPath` in each overlay's `app.yaml` to a chart under
 3. `values/envs/dev.yaml` for shared dev settings.
 4. `overlays/dev/values.yaml` for app-specific dev overrides.
 
-Later files override earlier files. The demo bucket name is assembled from
-`org` in the global file, `app` in the base file, and `env` in
+Later files override earlier files. The ApplicationSet also passes the
+folder name as the Helm `app` parameter. The demo bucket name combines
+`org` from the global file, the `demo` folder name, and `env` from
 `values/envs/dev.yaml`.
 
 To render the demo locally, use:
@@ -30,5 +31,6 @@ helm template demo-dev chart/infra --namespace infra-dev \
   -f values/global.yaml \
   -f apps/demo/base/values.yaml \
   -f values/envs/dev.yaml \
-  -f apps/demo/overlays/dev/values.yaml
+  -f apps/demo/overlays/dev/values.yaml \
+  --set-string app=demo
 ```
