@@ -20,7 +20,6 @@ spec:
               apiVersion: rds.aws.m.upbound.io/v1beta1
               kind: Instance
               spec:
-                managementPolicies: [Observe]
                 forProvider:
                   allocatedStorage: 20
                   autoGeneratePassword: true
