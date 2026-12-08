@@ -1,7 +1,7 @@
 {{- if .Values.rds.enabled }}
 {{- $name := printf "%s-%s-%s-postgres" (required "org is required for RDS naming" .Values.org) (required "app is required for RDS naming" .Values.app) (required "env is required for RDS naming" .Values.env) }}
-apiVersion: platform.cnpe.io/v1alpha1
-kind: XRDSInstance
+apiVersion: diegoluisi.eti.br/v1alpha1
+kind: Database
 metadata:
   name: {{ $name | quote }}
   annotations:

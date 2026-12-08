@@ -24,7 +24,7 @@ folder name as the Helm `app` parameter. The demo bucket name combines
 `org` from the global file, the `demo` folder name, and `env` from
 `values/envs/dev.yaml`.
 
-The demo Helm chart renders an `XBucket` and an `XRDSInstance`. The
+The demo Helm chart renders a `Bucket` and a `Database` in the `diegoluisi.eti.br` API group. The
 `platform-apis-dev` Application installs their namespaced XRDs and
 Compositions. Crossplane creates the S3 bucket and RDS managed resource
 using the `localstack` ProviderConfig in `infra-dev`. The installed
