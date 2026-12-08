@@ -64,3 +64,7 @@ spec:
                       small: db.t3.micro
                       medium: db.t3.small
                       large: db.t3.medium
+              - fromFieldPath: spec.parameters.network.subnetGroup
+                toFieldPath: spec.forProvider.dbSubnetGroupNameRef.name
+              - fromFieldPath: spec.parameters.network.securityGroup
+                toFieldPath: spec.forProvider.vpcSecurityGroupIdRefs[0].name

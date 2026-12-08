@@ -1,0 +1,63 @@
+{{- if .Values.network.zones }}
+{{- $gateway := printf "%s-igw" .Values.vpc.name }}
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: InternetGateway
+metadata:
+  name: {{ $gateway | quote }}
+spec:
+  forProvider:
+    region: {{ .Values.region | quote }}
+    vpcIdRef:
+      name: {{ .Values.vpc.name | quote }}
+  providerConfigRef:
+    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+{{- range $tier := list "public" "private" }}
+{{- $table := printf "%s-%s" $.Values.vpc.name $tier }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: RouteTable
+metadata:
+  name: {{ $table | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    vpcIdRef:
+      name: {{ $.Values.vpc.name | quote }}
+    tags:
+      Name: {{ $table | quote }}
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+{{- range $zone := $.Values.network.zones }}
+{{- $subnet := index $zone $tier }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: RouteTableAssociation
+metadata:
+  name: {{ printf "%s-routes" $subnet.name | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    routeTableIdRef:
+      name: {{ $table | quote }}
+    subnetIdRef:
+      name: {{ $subnet.name | quote }}
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+{{- end }}
+{{- end }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: Route
+metadata:
+  name: {{ printf "%s-public-default" .Values.vpc.name | quote }}
+spec:
+  forProvider:
+    region: {{ .Values.region | quote }}
+    destinationCidrBlock: 0.0.0.0/0
+    gatewayIdRef:
+      name: {{ $gateway | quote }}
+    routeTableIdRef:
+      name: {{ printf "%s-public" .Values.vpc.name | quote }}
+  providerConfigRef:
+    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+{{- end }}

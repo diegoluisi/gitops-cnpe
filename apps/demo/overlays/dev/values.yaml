@@ -3,3 +3,6 @@ bucket:
 rds:
   enabled: true
   size: small
+  network:
+    subnetGroup: lab-db-subnets
+    securityGroup: lab-db

@@ -38,3 +38,13 @@ spec:
                       type: string
                       enum: [small, medium, large]
                       default: small
+                    network:
+                      type: object
+                      required: [subnetGroup, securityGroup]
+                      properties:
+                        subnetGroup:
+                          type: string
+                          minLength: 1
+                        securityGroup:
+                          type: string
+                          minLength: 1

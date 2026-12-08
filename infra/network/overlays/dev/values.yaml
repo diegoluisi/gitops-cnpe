@@ -1,6 +1,30 @@
 vpc:
   name: lab-vpc
   cidrBlock: 10.42.0.0/16
-subnet:
-  name: lab-subnet
-  cidrBlock: 10.42.1.0/24
+network:
+  zones:
+    - availabilityZone: us-east-1a
+      public:
+        name: lab-public-a
+        cidrBlock: 10.42.101.0/24
+      private:
+        name: lab-private-a
+        cidrBlock: 10.42.2.0/24
+    - availabilityZone: us-east-1b
+      public:
+        name: lab-public-b
+        cidrBlock: 10.42.102.0/24
+      private:
+        name: lab-private-b
+        cidrBlock: 10.42.3.0/24
+    - availabilityZone: us-east-1f
+      public:
+        name: lab-public-f
+        cidrBlock: 10.42.106.0/24
+      private:
+        name: lab-subnet
+        cidrBlock: 10.42.1.0/24
+  database:
+    subnetGroupName: lab-db-subnets
+    securityGroupName: lab-db
+    clientSecurityGroupName: lab-db-clients

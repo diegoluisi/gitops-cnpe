@@ -1,0 +1,78 @@
+{{- with .Values.network.database }}
+apiVersion: rds.aws.m.upbound.io/v1beta1
+kind: SubnetGroup
+metadata:
+  name: {{ .subnetGroupName | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    description: Private database subnets in the lab VPC
+    subnetIdRefs:
+      {{- range $.Values.network.zones }}
+      - name: {{ .private.name | quote }}
+      {{- end }}
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: SecurityGroup
+metadata:
+  name: {{ .securityGroupName | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    name: {{ .securityGroupName | quote }}
+    description: PostgreSQL access from the lab database clients
+    vpcIdRef:
+      name: {{ $.Values.vpc.name | quote }}
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: SecurityGroup
+metadata:
+  name: {{ .clientSecurityGroupName | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    name: {{ .clientSecurityGroupName | quote }}
+    description: Lab workloads allowed to connect to PostgreSQL
+    vpcIdRef:
+      name: {{ $.Values.vpc.name | quote }}
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: SecurityGroupIngressRule
+metadata:
+  name: {{ printf "%s-postgres-ingress" .securityGroupName | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    securityGroupIdRef:
+      name: {{ .securityGroupName | quote }}
+    referencedSecurityGroupIdRef:
+      name: {{ .clientSecurityGroupName | quote }}
+    ipProtocol: tcp
+    fromPort: 5432
+    toPort: 5432
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: SecurityGroupEgressRule
+metadata:
+  name: {{ printf "%s-postgres-egress" .clientSecurityGroupName | quote }}
+spec:
+  forProvider:
+    region: {{ $.Values.region | quote }}
+    securityGroupIdRef:
+      name: {{ .clientSecurityGroupName | quote }}
+    referencedSecurityGroupIdRef:
+      name: {{ .securityGroupName | quote }}
+    ipProtocol: tcp
+    fromPort: 5432
+    toPort: 5432
+  providerConfigRef:
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+{{- end }}

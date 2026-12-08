@@ -5,6 +5,8 @@ metadata:
   name: {{ required "vpc.name is required when the VPC is enabled" .Values.vpc.name | quote }}
 spec:
   forProvider:
+    enableDnsSupport: true
+    enableDnsHostnames: true
     region: {{ .Values.region | quote }}
     cidrBlock: {{ required "vpc.cidrBlock is required when the VPC is enabled" .Values.vpc.cidrBlock | quote }}
   providerConfigRef:

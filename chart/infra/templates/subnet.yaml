@@ -1,14 +1,23 @@
-{{- if .Values.subnet.enabled }}
+{{- range $zone := .Values.network.zones }}
+{{- range $tier := list "public" "private" }}
+{{- $subnet := index $zone $tier }}
+---
 apiVersion: ec2.aws.m.upbound.io/v1beta1
 kind: Subnet
 metadata:
-  name: {{ required "subnet.name is required when the subnet is enabled" .Values.subnet.name | quote }}
+  name: {{ $subnet.name | quote }}
 spec:
   forProvider:
-    region: {{ .Values.region | quote }}
-    cidrBlock: {{ required "subnet.cidrBlock is required when the subnet is enabled" .Values.subnet.cidrBlock | quote }}
+    region: {{ $.Values.region | quote }}
+    availabilityZone: {{ $zone.availabilityZone | quote }}
+    cidrBlock: {{ $subnet.cidrBlock | quote }}
+    mapPublicIpOnLaunch: false
     vpcIdRef:
-      name: {{ required "subnet.vpcName or vpc.name is required when the subnet is enabled" (default .Values.vpc.name .Values.subnet.vpcName) | quote }}
+      name: {{ $.Values.vpc.name | quote }}
+    tags:
+      Name: {{ $subnet.name | quote }}
+      Tier: {{ $tier | quote }}
   providerConfigRef:
-    {{- toYaml .Values.providerConfigRef | nindent 4 }}
+    {{- toYaml $.Values.providerConfigRef | nindent 4 }}
+{{- end }}
 {{- end }}

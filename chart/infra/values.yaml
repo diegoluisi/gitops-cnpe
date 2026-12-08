@@ -4,8 +4,8 @@ providerConfigRef:
   kind: ProviderConfig
 vpc:
   enabled: false
-subnet:
-  enabled: false
+network:
+  zones: []
 bucket:
   enabled: false
 rds:

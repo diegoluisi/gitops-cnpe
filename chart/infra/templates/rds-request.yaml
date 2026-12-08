@@ -13,4 +13,9 @@ spec:
     {{- with .Values.rds.size }}
     size: {{ . | quote }}
     {{- end }}
+    {{- with .Values.rds.network }}
+    network:
+      subnetGroup: {{ required "rds.network.subnetGroup is required" .subnetGroup | quote }}
+      securityGroup: {{ required "rds.network.securityGroup is required" .securityGroup | quote }}
+    {{- end }}
 {{- end }}
