@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
-  description: Applications deployed from apps/<namespace>/overlays/<environment>
+  description: Applications deployed from apps/<app>/overlays/<environment>
   sourceRepos:
     - https://github.com/diegoluisi/gitops-cnpe.git
     - https://charts.crossplane.io/stable
@@ -21,6 +21,8 @@ spec:
       kind: ClusterRole
     - group: rbac.authorization.k8s.io
       kind: ClusterRoleBinding
+    - group: pkg.crossplane.io
+      kind: Provider
 
 ---
 apiVersion: argoproj.io/v1alpha1
