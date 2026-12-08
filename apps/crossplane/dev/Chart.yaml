@@ -1,5 +1,5 @@
 apiVersion: v2
-name: crossplane-dev
+name: crossplane
 description: Crossplane installation for the dev environment
 type: application
 version: 0.1.0

@@ -1,4 +1,29 @@
 apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lab
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: Applications deployed from apps/<namespace>/<environment>
+  sourceRepos:
+    - https://github.com/diegoluisi/gitops-cnpe.git
+    - https://charts.crossplane.io/stable
+    - https://localstack.github.io/helm-charts
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: '*'
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+
+---
+apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
   name: lab
@@ -12,7 +37,7 @@ spec:
         repoURL: https://github.com/diegoluisi/gitops-cnpe.git
         revision: main
         directories:
-          - path: apps/*/*
+          - path: apps/**/dev
   template:
     metadata:
       name: '{{ index .path.segments 1 }}-{{ index .path.segments 2 }}'
