@@ -17,5 +17,8 @@ spec:
     network:
       subnetGroup: {{ required "rds.network.subnetGroup is required" .subnetGroup | quote }}
       securityGroup: {{ required "rds.network.securityGroup is required" .securityGroup | quote }}
+      {{- with .namespace }}
+      namespace: {{ . | quote }}
+      {{- end }}
     {{- end }}
 {{- end }}

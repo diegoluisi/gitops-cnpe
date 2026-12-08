@@ -20,6 +20,7 @@ spec:
               apiVersion: rds.aws.m.upbound.io/v1beta1
               kind: Instance
               spec:
+                managementPolicies: [Observe]
                 forProvider:
                   allocatedStorage: 20
                   autoGeneratePassword: true
@@ -68,3 +69,7 @@ spec:
                 toFieldPath: spec.forProvider.dbSubnetGroupNameRef.name
               - fromFieldPath: spec.parameters.network.securityGroup
                 toFieldPath: spec.forProvider.vpcSecurityGroupIdRefs[0].name
+              - fromFieldPath: spec.parameters.network.namespace
+                toFieldPath: spec.forProvider.dbSubnetGroupNameRef.namespace
+              - fromFieldPath: spec.parameters.network.namespace
+                toFieldPath: spec.forProvider.vpcSecurityGroupIdRefs[0].namespace

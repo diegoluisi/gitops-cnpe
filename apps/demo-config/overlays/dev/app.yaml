@@ -1,0 +1,5 @@
+destination:
+  server: https://kubernetes.default.svc
+  namespace: demo-dev
+helm:
+  chartPath: chart/aws-provider

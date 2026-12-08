@@ -1,0 +1,6 @@
+providerConfig:
+  enabled: true
+  services:
+    - s3
+    - rds
+    - sts
