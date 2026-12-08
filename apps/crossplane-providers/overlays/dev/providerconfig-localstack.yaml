@@ -1,0 +1,27 @@
+apiVersion: aws.m.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: localstack
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      name: localstack-aws-credentials
+      namespace: crossplane-system
+      key: creds
+  endpoint:
+    hostnameImmutable: true
+    source: Custom
+    services:
+      - s3
+      - sts
+    url:
+      type: Static
+      static: http://localstack.localstack.svc.cluster.local:4566
+  s3_use_path_style: true
+  skip_credentials_validation: true
+  skip_metadata_api_check: true
+  skip_requesting_account_id: true
